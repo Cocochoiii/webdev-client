@@ -1,4 +1,4 @@
-// Sign up saves a new user on the server and signs in
+// Sign up saves a new user with a role on the server and signs in
 "use client";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
@@ -50,6 +50,15 @@ export default function Signup() {
         type="password"
         className="wd-password-verify mb-2 w-full rounded border border-neutral-300 px-3 py-2"
       />
+      <select
+        id="wd-role"
+        className="mb-2 w-full rounded border border-neutral-300 bg-white px-3 py-2"
+        value={user.role}
+        onChange={(e) => setUser({ ...user, role: e.target.value })}
+      >
+        <option value="STUDENT">Student</option>
+        <option value="FACULTY">Faculty</option>
+      </select>
       <button
         type="submit"
         id="wd-signup-btn"

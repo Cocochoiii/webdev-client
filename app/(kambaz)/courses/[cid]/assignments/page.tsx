@@ -1,4 +1,4 @@
-// The Assignments screen loads this course's assignments from the server
+// The Assignments screen loads the assignments and lets faculty change them
 "use client";
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
@@ -6,10 +6,14 @@ import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
 import * as client from "./client";
 import { type Assignment } from "./client";
+import { isFacultyRole } from "../quizzes/dates";
+import { useAccountContext } from "../../../account/AccountContext";
 export default function Assignments() {
   const { cid } = useParams();
   const courseId = String(cid);
   const router = useRouter();
+  const { currentUser } = useAccountContext();
+  const isFaculty = isFacultyRole(currentUser?.role);
   const [assignments, setAssignments] = useState<Assignment[]>([]);
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -47,23 +51,25 @@ export default function Assignments() {
             className="rounded border border-neutral-300 py-1.5 pr-3 pl-9 text-sm"
           />
         </div>
-        <div className="flex gap-2">
-          <button
-            id="wd-add-assignment-group"
-            type="button"
-            className="inline-flex items-center gap-1 rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm"
-          >
-            <FaPlus /> Group
-          </button>
-          <button
-            id="wd-add-assignment"
-            type="button"
-            className="inline-flex items-center gap-1 rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
-            onClick={() => router.push(`/courses/${courseId}/assignments/new`)}
-          >
-            <FaPlus /> Assignment
-          </button>
-        </div>
+        {isFaculty && (
+          <div className="flex gap-2">
+            <button
+              id="wd-add-assignment-group"
+              type="button"
+              className="inline-flex items-center gap-1 rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm"
+            >
+              <FaPlus /> Group
+            </button>
+            <button
+              id="wd-add-assignment"
+              type="button"
+              className="inline-flex items-center gap-1 rounded bg-red-600 px-3 py-1.5 text-sm font-medium text-white"
+              onClick={() => router.push(`/courses/${courseId}/assignments/new`)}
+            >
+              <FaPlus /> Assignment
+            </button>
+          </div>
+        )}
       </div>
       <h3
         id="wd-assignments-title"
@@ -96,6 +102,7 @@ export default function Assignments() {
             title={assignment.title}
             details={`Multiple Modules | Not available until ${assignment.available} | Due ${assignment.due} | ${assignment.points} pts`}
             onDelete={() => setDeleteId(assignment._id)}
+            canEdit={isFaculty}
           />
         ))}
       </ul>

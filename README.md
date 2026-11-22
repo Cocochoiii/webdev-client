@@ -8,6 +8,7 @@ CS5610 Web Development
 - `a4` branch — Assignment 4 (Chapter 4: client state with Context and Zustand)
 - `a5` branch — Assignment 5 (Chapter 5: Kambaz reads and writes over HTTP)
 - `a6` branch — Assignment 6 (Chapter 6: the server keeps Kambaz in MongoDB)
+- `project` branch — Final Project (Kambaz Quizzes for faculty and students)
 
 Coco Choi · Section 09
 
@@ -27,6 +28,7 @@ http://localhost:4000 locally and on Render when deployed.
 - `app/labs/lab6` — the database connection status and a todos collection with every CRUD call
 - `app/(kambaz)/account/client.ts` and `courses/client.ts` — the axios functions Kambaz uses to talk to the server
 - `app/(kambaz)/account/AccountContext.tsx` — the signed in user
+- `app/(kambaz)/courses/[cid]/quizzes` — the quiz list, details, the two editor tabs, the question editors, and `QuizTaker.tsx` that preview and take share
 - `app/(kambaz)/courses/[cid]/people/Table.tsx` and `Details.tsx` — the People table and the details panel that edits or deletes one user
 - `app/(kambaz)` — the Kambaz prototype screens
 - `app/not-found.tsx` — the page I show for routes that do not exist yet
@@ -59,7 +61,20 @@ All routes use lower case, the same way the book writes them.
 | `/courses/[cid]/modules` | nested modules and lessons |
 | `/courses/[cid]/assignments` | assignment list |
 | `/courses/[cid]/assignments/[aid]` | assignment editor (`new` makes a new one) |
+| `/courses/[cid]/quizzes` | quiz list with publish, sort, and a menu per quiz |
+| `/courses/[cid]/quizzes/[qid]` | quiz details for faculty, Start Quiz for students |
+| `/courses/[cid]/quizzes/[qid]/edit` and `/edit/questions` | the Details and Questions editor tabs |
+| `/courses/[cid]/quizzes/[qid]/preview` and `/take` | faculty preview and the student attempt |
 | `/courses/[cid]/people/table` | the users enrolled in the course; click a name to edit or delete |
+
+## Roles
+
+Sign up picks Student or Faculty. Faculty see the New Course form, the module
+and assignment controls, and can create, edit, preview, publish, and delete
+quizzes. Students only see published quizzes, take them as many times as the
+quiz allows, and see their last attempt with each question marked right or
+wrong. The quiz description and question text use `react-quill-new` as the
+rich text editor.
 
 ## Running it
 

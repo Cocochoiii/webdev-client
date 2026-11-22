@@ -1,4 +1,4 @@
-// The Modules screen loads this course's modules from the server
+// The Modules screen loads the modules and lets faculty change them
 "use client";
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
@@ -6,9 +6,13 @@ import Module from "./Module";
 import ModulesControls from "./ModulesControls";
 import * as client from "../../client";
 import { type CourseModule } from "../../client";
+import { isFacultyRole } from "../quizzes/dates";
+import { useAccountContext } from "../../../account/AccountContext";
 export default function Modules() {
   const { cid } = useParams();
   const courseId = String(cid);
+  const { currentUser } = useAccountContext();
+  const isFaculty = isFacultyRole(currentUser?.role);
   const [modules, setModules] = useState<CourseModule[]>([]);
   const [moduleName, setModuleName] = useState("");
   const [loading, setLoading] = useState(true);
@@ -60,11 +64,13 @@ export default function Modules() {
   };
   return (
     <div>
-      <ModulesControls
-        moduleName={moduleName}
-        setModuleName={setModuleName}
-        addModule={addModule}
-      />
+      {isFaculty && (
+        <ModulesControls
+          moduleName={moduleName}
+          setModuleName={setModuleName}
+          addModule={addModule}
+        />
+      )}
       {errorMessage && (
         <p id="wd-modules-error" className="mb-3 rounded bg-red-100 px-3 py-2 text-red-800">
           {errorMessage}
@@ -84,6 +90,7 @@ export default function Modules() {
             editModule={editModule}
             updateModule={updateModule}
             saveModule={saveModule}
+            canEdit={isFaculty}
           />
         ))}
       </ul>

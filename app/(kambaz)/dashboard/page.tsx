@@ -5,6 +5,7 @@ import CourseCard from "./CourseCard";
 import * as client from "../courses/client";
 import { type Course } from "../courses/client";
 import { useAccountContext } from "../account/AccountContext";
+import { isFacultyRole } from "../courses/[cid]/quizzes/dates";
 const emptyCourse: Course = {
   _id: "0",
   name: "New Course",
@@ -19,6 +20,7 @@ const emptyCourse: Course = {
 };
 export default function Dashboard() {
   const { currentUser } = useAccountContext();
+  const isFaculty = isFacultyRole(currentUser?.role);
   const [courses, setCourses] = useState<Course[]>([]);
   const [myCourses, setMyCourses] = useState<Course[]>([]);
   const [course, setCourse] = useState<Course>(emptyCourse);
@@ -123,56 +125,60 @@ export default function Dashboard() {
           {errorMessage}
         </p>
       )}
-      <h5 className="flex flex-wrap items-center gap-2">
-        New Course
-        <button
-          type="button"
-          className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
-          id="wd-add-new-course-click"
-          onClick={addCourse}
-          disabled={saving}
-        >
-          Add
-        </button>
-        <button
-          type="button"
-          className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium disabled:opacity-50"
-          id="wd-update-course-click"
-          onClick={updateCourse}
-          disabled={saving}
-        >
-          Update
-        </button>
-        {saving && <span className="text-sm text-neutral-500">Saving...</span>}
-      </h5>
-      <input
-        className="mb-2 mt-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
-        value={course.name}
-        onChange={(e) => setCourse({ ...course, name: e.target.value })}
-        id="wd-course-name"
-      />
-      <textarea
-        className="mb-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
-        rows={3}
-        value={course.description}
-        onChange={(e) =>
-          setCourse({ ...course, description: e.target.value })
-        }
-        id="wd-course-description"
-      />
-      <input
-        className="mb-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
-        value={course.number}
-        onChange={(e) => setCourse({ ...course, number: e.target.value })}
-        id="wd-course-number"
-      />
-      <input
-        type="date"
-        className="mb-3 block rounded border border-neutral-300 px-3 py-1.5"
-        value={course.startDate}
-        onChange={(e) => setCourse({ ...course, startDate: e.target.value })}
-        id="wd-course-start-date"
-      />
+      {isFaculty && (
+        <div id="wd-new-course">
+          <h5 className="flex flex-wrap items-center gap-2">
+            New Course
+            <button
+              type="button"
+              className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+              id="wd-add-new-course-click"
+              onClick={addCourse}
+              disabled={saving}
+            >
+              Add
+            </button>
+            <button
+              type="button"
+              className="rounded bg-yellow-400 px-3 py-1.5 text-sm font-medium disabled:opacity-50"
+              id="wd-update-course-click"
+              onClick={updateCourse}
+              disabled={saving}
+            >
+              Update
+            </button>
+            {saving && <span className="text-sm text-neutral-500">Saving...</span>}
+          </h5>
+          <input
+            className="mb-2 mt-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
+            value={course.name}
+            onChange={(e) => setCourse({ ...course, name: e.target.value })}
+            id="wd-course-name"
+          />
+          <textarea
+            className="mb-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
+            rows={3}
+            value={course.description}
+            onChange={(e) =>
+              setCourse({ ...course, description: e.target.value })
+            }
+            id="wd-course-description"
+          />
+          <input
+            className="mb-2 block w-full max-w-xl rounded border border-neutral-300 px-3 py-1.5"
+            value={course.number}
+            onChange={(e) => setCourse({ ...course, number: e.target.value })}
+            id="wd-course-number"
+          />
+          <input
+            type="date"
+            className="mb-3 block rounded border border-neutral-300 px-3 py-1.5"
+            value={course.startDate}
+            onChange={(e) => setCourse({ ...course, startDate: e.target.value })}
+            id="wd-course-start-date"
+          />
+        </div>
+      )}
       <hr />
       <h2 id="wd-dashboard-published">Published Courses ({courses.length})</h2>
       <hr />
@@ -192,6 +198,7 @@ export default function Dashboard() {
             onEdit={() => setCourse(c)}
             onDelete={() => deleteCourse(c._id)}
             signedIn={currentUser !== null}
+            canEdit={isFaculty}
             enrolled={isEnrolled(c._id)}
             onEnroll={() => enroll(c._id)}
             onUnenroll={() => unenroll(c._id)}

@@ -9,12 +9,14 @@ export default function Module({
   editModule,
   updateModule,
   saveModule,
+  canEdit,
 }: {
   module: CourseModule;
   deleteModule: (moduleId: string) => void;
   editModule: (moduleId: string) => void;
   updateModule: (module: CourseModule) => void;
   saveModule: (module: CourseModule) => void;
+  canEdit: boolean;
 }) {
   return (
     <li className="wd-module mb-5 overflow-hidden border border-neutral-400 p-0 text-xl">
@@ -33,11 +35,13 @@ export default function Module({
         ) : (
           <span>{module.name}</span>
         )}
-        <ModuleControlButtons
-          moduleId={module._id}
-          deleteModule={deleteModule}
-          editModule={editModule}
-        />
+        {canEdit && (
+          <ModuleControlButtons
+            moduleId={module._id}
+            deleteModule={deleteModule}
+            editModule={editModule}
+          />
+        )}
       </div>
       <ul className="wd-lessons m-0 list-none p-0">
         {module.lessons?.map((lesson) => (
