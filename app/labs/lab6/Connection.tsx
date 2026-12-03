@@ -6,8 +6,8 @@ export default function Connection() {
   const [status, setStatus] = useState("Click to read the connection status.");
   const readStatus = async () => {
     try {
-      const { connected } = await client.fetchConnectionStatus();
-      setStatus(connected ? "Connected to MongoDB." : "Not connected to MongoDB.");
+      const { mongo, database } = await client.fetchConnectionStatus();
+      setStatus(mongo ? `Connected to the ${database} database.` : "Not connected to MongoDB.");
     } catch {
       setStatus("Unable to reach the server.");
     }
