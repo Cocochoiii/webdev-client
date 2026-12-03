@@ -1,4 +1,4 @@
-// The Quizzes screen lists this course's quizzes with a menu on each row
+// The Quizzes screen lists this course's quizzes with a row menu
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";

@@ -1,4 +1,4 @@
-// Sign up saves a new user with a role on the server and signs in
+// Sign up saves a new user and their role, then signs in
 "use client";
 import { useState, type FormEvent } from "react";
 import Link from "next/link";

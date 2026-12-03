@@ -34,14 +34,14 @@ export default function QuizQuestionsEditor() {
   };
   const addQuestion = () => {
     const question: Question = {
-      _id: `${Date.now()}`,
+      _id: crypto.randomUUID(),
       title: `Question ${quiz.questions.length + 1}`,
       type: "MULTIPLE_CHOICE",
       points: 1,
       question: "",
       choices: [
-        { _id: `${Date.now()}-a`, text: "", correct: true },
-        { _id: `${Date.now()}-b`, text: "", correct: false },
+        { _id: crypto.randomUUID(), text: "", correct: true },
+        { _id: crypto.randomUUID(), text: "", correct: false },
       ],
       correctAnswer: true,
       answers: [""],

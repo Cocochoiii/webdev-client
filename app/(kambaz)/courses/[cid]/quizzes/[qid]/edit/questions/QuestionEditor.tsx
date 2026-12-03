@@ -5,7 +5,6 @@ import { FaPlus, FaTrash } from "react-icons/fa";
 import RichText from "../../../RichText";
 import { type Choice, type Question } from "../../../client";
 const field = "mb-2 block w-full rounded border border-neutral-300 px-3 py-1.5";
-const newId = () => `${Date.now()}-${Math.floor(Math.random() * 1000)}`;
 export default function QuestionEditor({
   question,
   onSave,
@@ -26,7 +25,7 @@ export default function QuestionEditor({
   const addChoice = () =>
     setDraft({
       ...draft,
-      choices: [...draft.choices, { _id: newId(), text: "", correct: draft.choices.length === 0 }],
+      choices: [...draft.choices, { _id: crypto.randomUUID(), text: "", correct: draft.choices.length === 0 }],
     });
   const removeChoice = (choiceId: string) =>
     setDraft({ ...draft, choices: draft.choices.filter((c) => c._id !== choiceId) });

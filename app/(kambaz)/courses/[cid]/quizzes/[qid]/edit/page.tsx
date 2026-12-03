@@ -30,7 +30,12 @@ export default function QuizDetailsEditor() {
     }
   };
   if (!quiz) return null;
-  const yesNoSelect = (id: string, key: keyof Quiz, text: string) => (
+  const yesNoSelect = (
+    id: string,
+    value: boolean,
+    text: string,
+    onChange: (next: boolean) => void,
+  ) => (
     <div>
       <label htmlFor={id} className={label}>
         {text}
@@ -38,8 +43,8 @@ export default function QuizDetailsEditor() {
       <select
         id={id}
         className={`${field} bg-white`}
-        value={quiz[key] ? "yes" : "no"}
-        onChange={(e) => setQuiz({ ...quiz, [key]: e.target.value === "yes" })}
+        value={value ? "yes" : "no"}
+        onChange={(e) => onChange(e.target.value === "yes")}
       >
         <option value="yes">Yes</option>
         <option value="no">No</option>
@@ -112,8 +117,12 @@ export default function QuizDetailsEditor() {
             onChange={(e) => setQuiz({ ...quiz, timeLimit: parseInt(e.target.value) || 0 })}
           />
         </div>
-        {yesNoSelect("wd-quiz-shuffle", "shuffleAnswers", "Shuffle Answers")}
-        {yesNoSelect("wd-quiz-multiple-attempts", "multipleAttempts", "Multiple Attempts")}
+        {yesNoSelect("wd-quiz-shuffle", quiz.shuffleAnswers, "Shuffle Answers", (next) =>
+          setQuiz({ ...quiz, shuffleAnswers: next }),
+        )}
+        {yesNoSelect("wd-quiz-multiple-attempts", quiz.multipleAttempts, "Multiple Attempts", (next) =>
+          setQuiz({ ...quiz, multipleAttempts: next }),
+        )}
         {quiz.multipleAttempts && (
           <div>
             <label htmlFor="wd-quiz-how-many-attempts" className={label}>
@@ -157,9 +166,15 @@ export default function QuizDetailsEditor() {
             onChange={(e) => setQuiz({ ...quiz, accessCode: e.target.value })}
           />
         </div>
-        {yesNoSelect("wd-quiz-one-question", "oneQuestionAtATime", "One Question at a Time")}
-        {yesNoSelect("wd-quiz-webcam", "webcamRequired", "Webcam Required")}
-        {yesNoSelect("wd-quiz-lock", "lockQuestionsAfterAnswering", "Lock Questions After Answering")}
+        {yesNoSelect("wd-quiz-one-question", quiz.oneQuestionAtATime, "One Question at a Time", (next) =>
+          setQuiz({ ...quiz, oneQuestionAtATime: next }),
+        )}
+        {yesNoSelect("wd-quiz-webcam", quiz.webcamRequired, "Webcam Required", (next) =>
+          setQuiz({ ...quiz, webcamRequired: next }),
+        )}
+        {yesNoSelect("wd-quiz-lock", quiz.lockQuestionsAfterAnswering, "Lock Questions After Answering", (next) =>
+          setQuiz({ ...quiz, lockQuestionsAfterAnswering: next }),
+        )}
       </div>
       <div className="mb-4 rounded border border-neutral-300 p-3">
         <label htmlFor="wd-quiz-due" className={label}>
