@@ -9,6 +9,11 @@ import * as client from "./client";
 import { type Attempt, type Quiz } from "./client";
 import { availability, formatDate, isFacultyRole } from "./dates";
 import { useAccountContext } from "../../../account/AccountContext";
+const sortOptions = [
+  { value: "name", label: "By name" },
+  { value: "due", label: "By due date" },
+  { value: "available", label: "By available date" },
+];
 export default function Quizzes() {
   const { cid } = useParams();
   const courseId = String(cid);
@@ -69,9 +74,11 @@ export default function Quizzes() {
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
         >
-          <option value="name">Sort by name</option>
-          <option value="due">Sort by due date</option>
-          <option value="available">Sort by available date</option>
+          {sortOptions.map((option) => (
+            <option key={option.value} value={option.value}>
+              Sort {option.label.toLowerCase()}
+            </option>
+          ))}
         </select>
         {isFaculty && (
           <button
@@ -135,8 +142,8 @@ export default function Quizzes() {
                 />
               ) : (
                 <FaBan
-                  className="wd-quiz-unpublished mt-1 cursor-pointer text-neutral-500"
-                  onClick={() => togglePublished(quiz)}
+                  className={`wd-quiz-unpublished mt-1 text-neutral-500 ${isFaculty ? "cursor-pointer" : ""}`}
+                  onClick={() => isFaculty && togglePublished(quiz)}
                   title="Unpublished"
                 />
               )}
@@ -150,7 +157,7 @@ export default function Quizzes() {
             {openMenu === quiz._id && (
               <div className="wd-quiz-context-menu absolute top-10 right-3 z-10 w-40 rounded border border-neutral-300 bg-white py-1 text-sm shadow">
                 <Link
-                  href={`/courses/${courseId}/quizzes/${quiz._id}/edit`}
+                  href={`/courses/${courseId}/quizzes/${quiz._id}`}
                   className="block px-3 py-1.5 text-neutral-900 no-underline hover:bg-neutral-100"
                 >
                   Edit
@@ -169,6 +176,23 @@ export default function Quizzes() {
                 >
                   {quiz.published ? "Unpublish" : "Publish"}
                 </button>
+                <hr className="my-1" />
+                <span className="block px-3 py-1 text-xs text-neutral-500">Sort</span>
+                {sortOptions.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    className={`block w-full px-3 py-1.5 text-left hover:bg-neutral-100 ${
+                      sortBy === option.value ? "font-semibold" : ""
+                    }`}
+                    onClick={() => {
+                      setSortBy(option.value);
+                      setOpenMenu(null);
+                    }}
+                  >
+                    {option.label}
+                  </button>
+                ))}
               </div>
             )}
           </li>

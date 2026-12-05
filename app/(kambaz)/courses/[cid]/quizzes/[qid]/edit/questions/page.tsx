@@ -48,7 +48,6 @@ export default function QuizQuestionsEditor() {
     };
     setQuiz({ ...quiz, questions: [...quiz.questions, question] });
     setNewIds([...newIds, question._id]);
-    setEditingId(question._id);
   };
   const saveQuestion = async (question: Question) => {
     const questions = quiz.questions.map((q) => (q._id === question._id ? question : q));
@@ -74,6 +73,11 @@ export default function QuizQuestionsEditor() {
       </p>
       {quiz.questions.length === 0 && (
         <p className="mb-3 text-neutral-600">No questions yet. Click New Question to add one.</p>
+      )}
+      {newIds.length > 0 && (
+        <p className="mb-3 text-sm text-neutral-600">
+          New questions are not saved until you click Update Question or Save.
+        </p>
       )}
       <ul id="wd-question-list" className="m-0 list-none p-0">
         {quiz.questions.map((question, index) =>
@@ -157,7 +161,7 @@ export default function QuizQuestionsEditor() {
           type="button"
           id="wd-questions-save"
           onClick={async () => {
-            await saveQuiz(quiz.questions.filter((q) => !newIds.includes(q._id)));
+            await saveQuiz(quiz.questions);
             router.push(`/courses/${courseId}/quizzes/${quizId}`);
           }}
           className="rounded bg-red-600 px-4 py-2 text-sm font-medium text-white"
