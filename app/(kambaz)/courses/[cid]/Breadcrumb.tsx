@@ -11,7 +11,9 @@ export default function Breadcrumb({
   const label =
     section === "table"
       ? "People"
-      : section.charAt(0).toUpperCase() + section.slice(1);
+      : pathname.includes("/quizzes")
+        ? "Quizzes"
+        : section.charAt(0).toUpperCase() + section.slice(1);
   return (
     <span>
       {course?.name} &gt; {label}
