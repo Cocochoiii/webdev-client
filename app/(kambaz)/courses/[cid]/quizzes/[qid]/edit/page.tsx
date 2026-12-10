@@ -6,6 +6,8 @@ import QuizEditorTabs from "./Tabs";
 import RichText from "../../RichText";
 import * as client from "../../client";
 import { type Quiz } from "../../client";
+import { isFacultyRole } from "../../dates";
+import { useAccountContext } from "../../../../../account/AccountContext";
 const field = "mb-3 block w-full rounded border border-neutral-300 px-3 py-1.5";
 const label = "mb-1 block text-sm font-medium";
 export default function QuizDetailsEditor() {
@@ -13,13 +15,19 @@ export default function QuizDetailsEditor() {
   const courseId = String(cid);
   const quizId = String(qid);
   const router = useRouter();
+  const { currentUser } = useAccountContext();
+  const isFaculty = isFacultyRole(currentUser?.role);
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const fetchQuiz = async () => {
+    if (!isFaculty) {
+      router.push(`/courses/${courseId}/quizzes`);
+      return;
+    }
     setQuiz(await client.findQuizById(quizId));
   };
   useEffect(() => {
     fetchQuiz();
-  }, [quizId]);
+  }, [quizId, currentUser]);
   const save = async (publish: boolean) => {
     if (!quiz) return;
     await client.updateQuiz({ ...quiz, published: publish ? true : quiz.published });

@@ -7,6 +7,8 @@ import QuizEditorTabs from "../Tabs";
 import QuestionEditor from "./QuestionEditor";
 import * as client from "../../../client";
 import { type Question, type Quiz } from "../../../client";
+import { isFacultyRole } from "../../../dates";
+import { useAccountContext } from "../../../../../../account/AccountContext";
 const typeLabels: { [key: string]: string } = {
   MULTIPLE_CHOICE: "Multiple Choice",
   TRUE_FALSE: "True/False",
@@ -17,15 +19,21 @@ export default function QuizQuestionsEditor() {
   const courseId = String(cid);
   const quizId = String(qid);
   const router = useRouter();
+  const { currentUser } = useAccountContext();
+  const isFaculty = isFacultyRole(currentUser?.role);
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [newIds, setNewIds] = useState<string[]>([]);
   const fetchQuiz = async () => {
+    if (!isFaculty) {
+      router.push(`/courses/${courseId}/quizzes`);
+      return;
+    }
     setQuiz(await client.findQuizById(quizId));
   };
   useEffect(() => {
     fetchQuiz();
-  }, [quizId]);
+  }, [quizId, currentUser]);
   if (!quiz) return null;
   const total = quiz.questions.reduce((sum, q) => sum + q.points, 0);
   const saveQuiz = async (questions: Question[]) => {
