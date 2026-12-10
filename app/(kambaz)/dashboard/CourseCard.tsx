@@ -76,7 +76,7 @@ export default function CourseCard({
               Delete
             </button>
           )}
-          {signedIn && enrolled && (
+          {signedIn && !canEdit && enrolled && (
             <button
               type="button"
               id="wd-unenroll-course-click"
@@ -90,7 +90,7 @@ export default function CourseCard({
               Unenroll
             </button>
           )}
-          {signedIn && !enrolled && (
+          {signedIn && !canEdit && !enrolled && (
             <button
               type="button"
               id="wd-enroll-course-click"

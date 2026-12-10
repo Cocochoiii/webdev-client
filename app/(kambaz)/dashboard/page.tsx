@@ -108,7 +108,7 @@ export default function Dashboard() {
     <div id="wd-dashboard">
       <div className="flex items-center justify-between">
         <h1 id="wd-dashboard-title">Dashboard</h1>
-        {currentUser && (
+        {currentUser && !isFaculty && (
           <button
             type="button"
             className="rounded bg-blue-600 px-3 py-1.5 text-sm font-medium text-white"
